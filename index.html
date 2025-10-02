@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Combined App</title>
+</head>
+<body>
+  <h2>Sentence Generator</h2>
+  <label>Name: </label>
+  <input type="text" id="name"><br><br>
+  <label>City: </label>
+  <input type="text" id="city"><br><br>
+  <button onclick="generateSentence()">Generate Sentence</button>
+
+  <div id="sentenceOutput" style="margin-top:20px; border:1px solid gray; padding:10px;"></div>
+
+  <hr>
+
+  <h2>Multiplication Table Generator</h2>
+  <label>Enter Number: </label>
+  <input type="number" id="num"><br><br>
+
+  <label>Number of Multiples: </label>
+  <input type="number" id="range"><br><br>
+
+  <button onclick="generateTable()">Generate Table</button>
+
+  <div id="tableOutput" style="margin-top:20px; border:1px solid gray; padding:10px;"></div>
+
+  <script>
+    // Sentence Generator
+    function generateSentence() {
+      const name = document.getElementById("name").value;
+      const city = document.getElementById("city").value;
+
+      const sentence = `${name} lives in ${city}`;
+      const upper = sentence.toUpperCase();
+      const lower = sentence.toLowerCase();
+      const length = sentence.length;
+      const first4 = sentence.substring(0, 4);
+      const replaced = sentence.replace(/i/g, "1");
+      const words = sentence.split(" ");
+
+      document.getElementById("sentenceOutput").innerHTML = `
+        <p>1. ${sentence}</p>
+        <p>2. ${upper}</p>
+        <p>3. ${lower}</p>
+        <p>4. Total Characters: ${length}</p>
+        <p>5. First 4 Characters: ${first4}</p>
+        <p>6. Replaced (i → 1): ${replaced}</p>
+        <p>7. Words Array: [${words.join(", ")}]</p>
+      `;
+    }
+
+    // Multiplication Table Generator
+    function generateTable() {
+      const num = parseInt(document.getElementById("num").value);
+      const range = parseInt(document.getElementById("range").value);
+
+      let result = "<h3>Multiplication Table of " + num + "</h3><ul>";
+
+      for (let i = 1; i <= range; i++) {
+        result += `<li>${num} × ${i} = ${num * i}</li>`;
+      }
+
+      result += "</ul>";
+      document.getElementById("tableOutput").innerHTML = result;
+    }
+  </script>
+</body>
+</html>
